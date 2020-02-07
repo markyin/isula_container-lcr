@@ -19,6 +19,8 @@
 extern "C" {
 #endif
 
+#include <stdint.h>
+
 typedef struct engine_error {
     uint32_t errcode;
     char *errmsg;

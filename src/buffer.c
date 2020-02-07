@@ -18,8 +18,8 @@
 #include <string.h>
 
 #include "buffer.h"
-#include "log.h"
-#include "utils.h"
+#include "isula_ctools/log.h"
+#include "isula_ctools/utils.h"
 
 /* buffer allocate */
 Buffer *buffer_alloc(size_t initial_size)
