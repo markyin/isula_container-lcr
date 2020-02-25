@@ -149,7 +149,7 @@ bool lcr_create_from_ocidata(const char *name, const char *lcrpath, const void *
  * Create a container
  * param name    : container name
  * param lcrpath : container path
- * param oci_config	: json string of oci config data
+ * param oci_config	: pointer of struct oci config
  */
 bool lcr_create(const char *name, const char *lcrpath, void *oci_config);
 

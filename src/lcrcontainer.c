@@ -280,7 +280,7 @@ bool lcr_create_from_ocidata(const char *name, const char *lcrpath, const void *
         goto out_free;
     }
 
-    ret = (!lcr_create(name, lcrpath, oci_spec))?false:true;
+    ret = lcr_create(name, lcrpath, oci_spec);
 out_free:
     free_oci_runtime_spec(oci_spec);
     return ret;
