@@ -17,10 +17,12 @@ add_library(liblcr ${LIBTYPE} ${topsrcs} ${topjsonsrcs} ${commonjsonsrcs} ${gene
 set(check_incs
 	${LIBLXC_INCLUDE_DIR}
 	${LIBYAJL_INCLUDE_DIR}
+    ${ISULA_CTOOLS_INCLUDE_DIR}
 	)
 set(check_libs
 	${LIBLXC_LIBRARY}
 	${LIBYAJL_LIBRARY}
+    ${ISULA_CTOOLS_LIBRARY}
 	)
 list(REMOVE_DUPLICATES check_incs)
 list(REMOVE_DUPLICATES check_libs)

@@ -24,13 +24,16 @@
 #include <signal.h>
 #include <string.h>
 
-#include "constants.h"
+#include "isula_ctools/constants.h"
+#include "isula_ctools/utils.h"
+#include "isula_ctools/log.h"
+
 #include "lcrcontainer_execute.h"
-#include "utils.h"
-#include "log.h"
 #include "error.h"
 #include "oci_runtime_spec.h"
 #include "lcrcontainer_extend.h"
+
+#define PARAM_NUM 50
 
 // Cgroup Item Definition
 #define CGROUP_BLKIO_WEIGHT "blkio.weight"
@@ -413,7 +416,7 @@ static inline bool is_blk_stat_total(const char *value)
 
 static void stat_get_blk_stats(struct lxc_container *c, const char *item, struct blkio_stats *stats)
 {
-    char buf[BUFSIZE] = { 0 };
+    char buf[MAX_BUFFER_SIZE] = { 0 };
     int i = 0;
     size_t len = 0;
     char **lines = NULL;
@@ -425,7 +428,7 @@ static void stat_get_blk_stats(struct lxc_container *c, const char *item, struct
         return;
     }
 
-    lines = lcr_string_split_and_trim(buf, '\n');
+    lines = util_string_split_and_trim(buf, '\n');
     if (lines == NULL) {
         return;
     }
@@ -433,7 +436,7 @@ static void stat_get_blk_stats(struct lxc_container *c, const char *item, struct
     (void)memset(stats, 0, sizeof(struct blkio_stats));
 
     for (i = 0; lines[i]; i++) {
-        cols = lcr_string_split_and_trim(lines[i], ' ');
+        cols = util_string_split_and_trim(lines[i], ' ');
         if (cols == NULL) {
             goto err_out;
         }
@@ -446,16 +449,16 @@ static void stat_get_blk_stats(struct lxc_container *c, const char *item, struct
             stats->total = strtoull(cols[1], NULL, 0);
         }
 
-        lcr_free_array((void **)cols);
+        util_free_array(cols);
     }
 err_out:
-    lcr_free_array((void **)lines);
+    util_free_array(lines);
     return;
 }
 
 static uint64_t stat_match_get_ull(struct lxc_container *c, const char *item, const char *match, int column)
 {
-    char buf[BUFSIZE] = { 0 };
+    char buf[MAX_BUFFER_SIZE] = { 0 };
     int i = 0;
     int j = 0;
     int len = 0;
@@ -470,7 +473,7 @@ static uint64_t stat_match_get_ull(struct lxc_container *c, const char *item, co
         goto err_out;
     }
 
-    lines = lcr_string_split_and_trim(buf, '\n');
+    lines = util_string_split_and_trim(buf, '\n');
     if (lines == NULL) {
         goto err_out;
     }
@@ -481,7 +484,7 @@ static uint64_t stat_match_get_ull(struct lxc_container *c, const char *item, co
             continue;
         }
 
-        cols = lcr_string_split_and_trim(lines[i], ' ');
+        cols = util_string_split_and_trim(lines[i], ' ');
         if (cols == NULL) {
             goto err1;
         }
@@ -491,11 +494,11 @@ static uint64_t stat_match_get_ull(struct lxc_container *c, const char *item, co
                 break;
             }
         }
-        lcr_free_array((void **)cols);
+        util_free_array(cols);
         break;
     }
 err1:
-    lcr_free_array((void **)lines);
+    util_free_array(lines);
 err_out:
     return val;
 }
@@ -582,10 +585,10 @@ static void execute_lxc_attach(const char *name, const char *path, const struct 
     }
 
     if (request->timeout != 0) {
-        char timeout_str[LCR_NUMSTRLEN64] = { 0 };
+        char timeout_str[ISULA_NUMSTRLEN64] = { 0 };
         add_array_elem(params, args_len, &i, "--timeout");
-        int num = snprintf(timeout_str, LCR_NUMSTRLEN64, "%lld", (long long)request->timeout);
-        if (num < 0 || num >= LCR_NUMSTRLEN64) {
+        int num = snprintf(timeout_str, ISULA_NUMSTRLEN64, "%lld", (long long)request->timeout);
+        if (num < 0 || num >= ISULA_NUMSTRLEN64) {
             COMMAND_ERROR("Invaild attach timeout value :%lld", (long long)request->timeout);
             free(params);
             exit(EXIT_FAILURE);
@@ -732,10 +735,10 @@ void execute_lxc_start(const char *name, const char *path, const struct lcr_star
     add_array_kv(params, PARAM_NUM, &i, "--exit-fifo", request->exit_fifo);
 
     if (request->start_timeout != 0) {
-        char start_timeout_str[LCR_NUMSTRLEN64] = { 0 };
+        char start_timeout_str[ISULA_NUMSTRLEN64] = { 0 };
         add_array_elem(params, PARAM_NUM, &i, "--start-timeout");
-        int num = snprintf(start_timeout_str, LCR_NUMSTRLEN64, "%u", request->start_timeout);
-        if (num < 0 || num >= LCR_NUMSTRLEN64) {
+        int num = snprintf(start_timeout_str, ISULA_NUMSTRLEN64, "%u", request->start_timeout);
+        if (num < 0 || num >= ISULA_NUMSTRLEN64) {
             COMMAND_ERROR("Invaild start timeout value: %u", request->start_timeout);
             exit(EXIT_FAILURE);
         }

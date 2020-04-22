@@ -26,13 +26,15 @@
 #include "lcrcontainer.h"
 #include "lcrcontainer_extend.h"
 #include "error.h"
-#include "utils.h"
-#include "log.h"
+#include "isula_ctools/utils.h"
+#include "isula_ctools/log.h"
 #include "buffer.h"
 
 #define SUB_UID_PATH "/etc/subuid"
 #define SUB_GID_PATH "/etc/subgid"
 #define ID_MAP_LEN 100
+
+#define SPACE_MAGIC_STR "[#)"
 
 /* files limit checker */
 static int files_limit_checker(const char *value)
@@ -75,7 +77,7 @@ static int check_console_log_filesize(const char *value)
         return ret;
     }
 
-    if (parse_byte_size_string(value, &tmp) == 0 && tmp >= min) {
+    if (util_parse_byte_size_string(value, &tmp) == 0 && tmp >= min) {
         ret = 0;
     }
 
@@ -124,7 +126,7 @@ static int check_rootfs_mount(const char *value)
         return -1;
     }
 
-    if (!dir_exists(value)) {
+    if (!util_dir_exists(value)) {
         lcr_set_error_message(LCR_ERR_RUNTIME, "Container rootfs mount path '%s' is not exist", value);
         return -1;
     }
@@ -429,11 +431,11 @@ static int trans_oci_process_init_groups(const oci_runtime_spec_process *proc, s
     size_t i = 0;
     int ret = -1;
     if (proc->user != NULL && proc->user->additional_gids != NULL && proc->user->additional_gids_len > 0) {
-        if (proc->user->additional_gids_len > (SIZE_MAX / (LCR_NUMSTRLEN64 + 1))) {
+        if (proc->user->additional_gids_len > (SIZE_MAX / (ISULA_NUMSTRLEN64 + 1))) {
             goto out;
         }
 
-        size_t total_len = (LCR_NUMSTRLEN64 + 1) * proc->user->additional_gids_len;
+        size_t total_len = (ISULA_NUMSTRLEN64 + 1) * proc->user->additional_gids_len;
         char *gids = util_common_calloc_s(total_len);
         if (gids == NULL) {
             goto out;
