@@ -171,13 +171,8 @@
                 }
             }
         },
-        "NetworkSettings":{
-            "type":"object",
-            "properties":{
-                "IPAddress":{
-                    "type":"string"
-                }
-            }
+        "NetworkSettings": {
+            "$ref": "network-settings.json"
         }
     },
     "required":[
