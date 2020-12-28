@@ -41,6 +41,12 @@
         "MacAddress": {
             "type": "string"
         },
+        "Ports": {
+            "type": "array",
+            "items": {
+                "$ref": "../network/port-binding.json"
+            }
+        },
         "Networks": {
             "$ref": "../defs.json#/definitions/mapStringObjectNetworks"
         }
