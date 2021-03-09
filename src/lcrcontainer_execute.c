@@ -536,6 +536,11 @@ static void execute_lxc_attach(const char *name, const char *path, const struct 
     add_array_elem(params, args_len, &i, path);
     add_array_elem(params, args_len, &i, "--clear-env");
     add_array_elem(params, args_len, &i, "--quiet");
+    if (request->privileged) {
+        // lxc-attach cann't accept "--elevated-privileges CAP", it must be "--elevated-privileges=CAP"
+        // so here use add_array_elem but not add_array_kv
+        add_array_elem(params, args_len, &i, "--elevated-privileges=CAP");
+    }
     add_array_kv(params, args_len, &i, "--logfile", request->logpath);
     add_array_kv(params, args_len, &i, "-l", request->loglevel);
     add_array_kv(params, args_len, &i, "--in-fifo", request->console_fifos[0]);
