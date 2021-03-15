@@ -11,6 +11,9 @@
     "target": {
       "$ref": "descriptor.json"
     },
+    "digest": {
+      "type": "string"
+    },
     "created_at": {
       "$ref": "../timestamp.json"
     },
