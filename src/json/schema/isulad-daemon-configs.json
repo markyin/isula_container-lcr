@@ -46,9 +46,6 @@
         "pidfile": {
             "type": "string"
         },
-        "engine": {
-            "type": "string"
-        },
         "hook-spec": {
             "type": "string"
         },
