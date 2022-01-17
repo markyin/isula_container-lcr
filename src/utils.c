@@ -39,6 +39,9 @@
 #include "constants.h"
 #include "utils.h"
 #include "log.h"
+#ifdef USE_OBMP
+#include "obmp.h"
+#endif
 
 #define ISSLASH(C) ((C) == '/')
 #define IS_ABSOLUTE_FILE_NAME(F) (ISSLASH((F)[0]))
@@ -203,7 +206,7 @@ static char *do_string_join(const char *sep, const char **parts, size_t parts_le
 {
     size_t iter;
 
-    char *res_string = calloc(result_len + 1, 1);
+    char *res_string = lcr_util_common_calloc_s(result_len + 1);
     if (res_string == NULL) {
         return NULL;
     }
@@ -279,7 +282,7 @@ char **lcr_string_split_and_trim(const char *orig_str, char _sep)
     int r, tmp_errno;
 
     if (orig_str == NULL) {
-        return calloc(1, sizeof(char *));
+        return lcr_util_common_calloc_s(sizeof(char *));
     }
 
     str = lcr_util_strdup_s(orig_str);
@@ -384,11 +387,20 @@ size_t lcr_array_len(void **orig_array)
 /* util common malloc s */
 void *lcr_util_common_calloc_s(size_t size)
 {
+    void *p = NULL;
     if (size == 0) {
-        return NULL;
+        goto exit;
     }
 
-    return calloc(1, size);
+#ifdef USE_OBMP
+    p = obmp_malloc(size);
+    memset(p, 0, size);
+#else
+    p = calloc(1, size);
+#endif
+
+exit:
+    return p;
 }
 
 int lcr_mem_realloc(void **newptr, size_t newsize, void *oldptr, size_t oldsize)
@@ -791,7 +803,7 @@ char *lcr_util_string_replace(const char *needle, const char *replace, const cha
 
     while (length == -1 || res_string == NULL) {
         if (length != -1) {
-            res_string = calloc(1, (size_t)length + 1);
+            res_string = lcr_util_common_calloc_s((size_t)length + 1);
             if (res_string == NULL) {
                 return NULL;
             }
@@ -1106,11 +1118,16 @@ char *lcr_util_strdup_s(const char *src)
     if (src == NULL) {
         return NULL;
     }
-
-    dst = strdup(src);
+#ifdef USE_OBMP
+    int size = strlen(src) + 1;
+    dst = obmp_malloc(size);
     if (dst == NULL) {
         abort();
     }
+    strncpy(dst, src, size);
+#else
+    dst = strdup(src);
+#endif
 
     return dst;
 }

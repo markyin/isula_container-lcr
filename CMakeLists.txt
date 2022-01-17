@@ -37,6 +37,12 @@ option(ENABLE_UT "enable ut" OFF)
 
 include(cmake/set_build_flags.cmake)
 
+option(OBMP_EN "enable object memory pool" ON)
+if (OBMP_EN STREQUAL "ON")
+    message("--  enable object memory pool")
+    add_definitions("-DUSE_OBMP")
+    set(USE_OBMP 1)
+endif()
 
 if (LIB_INSTALL_DIR)
   set(LIB_INSTALL_DIR_DEFAULT ${LIB_INSTALL_DIR})
@@ -129,3 +135,6 @@ install(FILES src/json/oci_runtime_hooks.h DESTINATION include/isula_libutils)
 install(FILES src/json/parse_common.h DESTINATION include/isula_libutils)
 install(DIRECTORY ${CMAKE_BINARY_DIR}/json/ DESTINATION include/isula_libutils
         FILES_MATCHING PATTERN "*.h")
+if (USE_OBMP)
+install(FILES src/obmp/obmp.h DESTINATION include/isula_libutils)
+endif()

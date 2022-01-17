@@ -401,7 +401,7 @@ static char *capabilities_join(const char *sep, const char **parts, size_t len)
         result_len += strlen(parts[iter]) - 4;
     }
 
-    result = calloc(result_len + 1, 1);
+    result = lcr_util_common_calloc_s(result_len + 1);
     if (result == NULL) {
         return NULL;
     }
@@ -1018,7 +1018,7 @@ static struct lcr_list *trans_mount_auto_to_lxc(const defs_mount *mount)
     }
 
     buf_len = strlen(type) + strlen(options) + 2;
-    buf = calloc(buf_len, 1);
+    buf = lcr_util_common_calloc_s(buf_len);
     if (buf == NULL) {
         DEBUG("Out of memory");
         goto out_free;
@@ -1066,7 +1066,7 @@ static struct lcr_list *trans_mount_entry_to_lxc(const defs_mount *mount)
     }
 
     buf_len = strlen(replaced_dest) + strlen(mount->type) + strlen(replaced_source) + strlen(options) + 8;
-    buf = calloc(buf_len, 1);
+    buf = lcr_util_common_calloc_s(buf_len);
     if (buf == NULL) {
         ERROR("Out of memory");
         goto out_free;

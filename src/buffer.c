@@ -45,7 +45,7 @@ Buffer *buffer_alloc(size_t initial_size)
         return NULL;
     }
 
-    tmp = calloc(1, initial_size);
+    tmp = lcr_util_common_calloc_s(initial_size);
     if (tmp == NULL) {
         free(buf);
         return NULL;
@@ -188,7 +188,7 @@ int buffer_nappendf(Buffer *buf, size_t length, const char *format, ...)
         return -1;
     }
     printf_length = length + 1;
-    tmp = calloc(1, printf_length * sizeof(char));
+    tmp = lcr_util_common_calloc_s(printf_length * sizeof(char));
     if (tmp == NULL) {
         return -1;
     }
@@ -227,7 +227,7 @@ char *buffer_to_s(const Buffer *buf)
         return NULL;
     }
 
-    result = calloc(1, len + 1);
+    result = lcr_util_common_calloc_s(len + 1);
     if (result == NULL) {
         return NULL;
     }

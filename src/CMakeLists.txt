@@ -46,6 +46,15 @@ list(REMOVE_DUPLICATES check_isula_utils_incs)
 # generate .c and .h files for json
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/json)
 
+# add object memory pool dir
+if (USE_OBMP)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/obmp)
+
+add_library(obmp ${LIBTYPE} ${OBMP_SRCS})
+target_include_directories(obmp PUBLIC ${OBMP_INCS})
+list(APPEND check_isula_utils_incs ${OBMP_INCS})
+endif()
+
 # get json source files
 aux_source_directory(${CMAKE_BINARY_DIR}/json generatesrcs)
 
@@ -108,3 +117,8 @@ install(TARGETS liblcr
   LIBRARY DESTINATION ${LIB_INSTALL_DIR_DEFAULT} PERMISSIONS OWNER_READ OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 install(TARGETS isula_libutils
   LIBRARY DESTINATION ${LIB_INSTALL_DIR_DEFAULT} PERMISSIONS OWNER_READ OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+
+if (USE_OBMP)
+install(TARGETS obmp
+  LIBRARY DESTINATION ${LIB_INSTALL_DIR_DEFAULT} PERMISSIONS OWNER_READ OWNER_EXECUTE GROUP_READ GROUP_EXECUTE)
+endif()
