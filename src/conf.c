@@ -2456,7 +2456,8 @@ static char *trans_oci_namespace_to_lxc(const char *typ)
         { "pid", "lxc.namespace.share.pid" },       { "network", "lxc.namespace.share.net" },
         { "ipc", "lxc.namespace.share.ipc" },       { "uts", "lxc.namespace.share.uts" },
         { "mount", "lxc.namespace.share.mnt" },     { "user", "lxc.namespace.share.user" },
-        { "cgroup", "lxc.namespace.share.cgroup" }, { NULL, NULL }
+        { "cgroup", "lxc.namespace.share.cgroup" }, { "ima", "lxc.namespace.share.ima" },
+        { NULL, NULL }
     };
     const struct namespace_map_def *p = NULL;
 
@@ -2465,6 +2466,47 @@ static char *trans_oci_namespace_to_lxc(const char *typ)
             return lcr_util_strdup_s(p->lxc_name);
         }
     }
+    return NULL;
+}
+
+/* trans oci ima namespaces */
+static struct lcr_list *trans_oci_ima_namespace(const oci_runtime_config_linux *l)
+{
+    struct lcr_list *conf = NULL;
+    struct lcr_list *node = NULL;
+    char *path = NULL;
+
+
+    conf = lcr_util_common_calloc_s(sizeof(*conf));
+    if (conf == NULL) {
+        return NULL;
+    }
+    lcr_list_init(conf);
+
+	path = l->ima_x509path;
+	if (path != NULL) {
+		node = create_lcr_list_node("lxc.ima.x509path", path);
+        if (node == NULL) {
+            goto out_free;
+        }
+        lcr_list_add_tail(conf, node);
+	}
+
+	path = l->ima_kcmd_path;
+	if (path != NULL) {
+		node = create_lcr_list_node("lxc.ima.kcmd", path);
+        if (node == NULL) {
+            goto out_free;
+        }
+        lcr_list_add_tail(conf, node);
+	}
+
+    return conf;
+
+out_free:
+    lcr_free_config(conf);
+    free(conf);
+
     return NULL;
 }
 
@@ -3057,6 +3099,13 @@ struct lcr_list *trans_oci_linux(const oci_runtime_config_linux *l, char **secco
 
     // Namespaces
     tmp = trans_oci_namespaces(l);
+    if (tmp == NULL) {
+        goto out_free;
+    }
+    lcr_list_merge(conf, tmp);
+
+    // ima namespace configure.
+    tmp = trans_oci_ima_namespace(l);
     if (tmp == NULL) {
         goto out_free;
     }

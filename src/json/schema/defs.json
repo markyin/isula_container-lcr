@@ -785,7 +785,8 @@
                 "uts",
                 "ipc",
                 "user",
-                "cgroup"
+                "cgroup",
+		"ima"
             ]
         },
         "NamespaceReference": {
