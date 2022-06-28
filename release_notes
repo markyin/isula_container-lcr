@@ -1,3 +1,19 @@
+2022-06-28 czrz release 2.1.1
+    - !179 support set groups From: @wangfengtu Reviewed-by: @duguhaotian Signed-off-by: @duguhaotian
+    - !177 fix misuse of BUFSIZ From: @wangfengtu Reviewed-by: @duguhaotian Signed-off-by: @duguhaotian
+    - !175 use vsnprintf to replace vsprintf From: @duguhaotian Reviewed-by: @jingwoo Signed-off-by: @jingwoo
+    - !174 增加riscv64的seccomp信息 From: @chenhongji Reviewed-by: @jingwoo, @duguhaotian Signed-off-by: @duguhaotian
+    - !171 Add restful interface isula pull. From: @firstadream Reviewed-by: @duguhaotian Signed-off-by: @duguhaotian
+    - !170 add rename json schema for rename subcommand in restful mode From: @duguhaotian Reviewed-by: @wangfengtu, @jingwoo, @jingxiaolu Signed-off-by: @jingxiaolu
+    - !165 add debug message for execve Merge pull request !165 from haozi007/master
+    - !162 support -DENABLE_LIBLCR=OFF to build isula_libutils only Merge pull request !162 from wangfengtu/enable_liblcr
+    - !161 refactor lcr build system Merge pull request !161 from haozi007/master
+    - !159 remove network settings in config v2 Merge pull request !159 from zhangxiaoyu/master
+
+    dev stats:
+      - 18 files changed, 204 insertions(+), 69 deletions(-)
+      - contributors: haozi007, WangFengTu, ChenHongJi, yanshui.li, zhangxiaoyu
+
 2021-12-17 root release 2.1.0
     - network: add network activation flag, which means attach network finish
     - add update network setting callback
