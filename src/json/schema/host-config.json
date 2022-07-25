@@ -103,6 +103,9 @@
                 "type": "string"
             }
         },
+        "CgroupnsMode": {
+            "type": "string"
+        },
         "Dns": {
             "type": "array",
             "items": {
