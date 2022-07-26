@@ -36,6 +36,14 @@
                     ]
                 }
             },
+            "imaX509Path": {
+                "id": "https://opencontainers.org/schema/bundle/linux/imaX509Path",
+                "type": "string"
+            },
+            "imaKcmdPath": {
+                "id": "https://opencontainers.org/schema/bundle/linux/imaKcmdPath",
+                "type": "string"
+            },
 			"resources": {
 				"$ref": "../../defs.json#/definitions/resources"
 			},

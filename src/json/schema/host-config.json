@@ -38,6 +38,15 @@
         "PidMode": {
             "type": "string"
         },
+        "ImaMode": {
+            "type": "string"
+        },
+        "ImaX509": {
+            "type": "string"
+        },
+        "ImaKcmd": {
+            "type": "string"
+        },
         "Privileged": {
             "type": "boolean"
         },
