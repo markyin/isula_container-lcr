@@ -282,6 +282,11 @@ static const lcr_annotation_item_t g_require_annotations[] = {
         check_console_log_driver,
     },
     {
+        "log.console.address",
+        "lxc.console.syslog_address",
+        check_empty_value,
+    },
+    {
         "log.console.tag",
         "lxc.console.syslog_tag",
         check_empty_value,
