@@ -50,6 +50,9 @@
                 "type": "string"
             }
         },
+        "Unified": {
+            "$ref": "defs.json#/definitions/mapStringString"
+        },
         "UserRemap": {
             "type": "string"
         },
@@ -106,6 +109,12 @@
                 "type": "string"
             }
         },
+        "AmbientCapAdd":{
+            "type":"array",
+            "items": {
+                "type":"string"
+            }
+        },
         "Dns": {
             "type": "array",
             "items": {
@@ -141,6 +150,9 @@
         },
         "OomScoreAdj": {
             "type": "integer"
+        },
+        "MemorySwapLimitInBytes":{
+            "type": "int64"
         },
         "BlkioWeight": {
             "type": "uint16"

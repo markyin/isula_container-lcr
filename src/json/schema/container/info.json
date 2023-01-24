@@ -14,6 +14,9 @@
     "cpu_use_nanos": {
       "type": "uint64"
     },
+    "usage_nano_cores":{
+      "type": "uint64"
+    },
     "cpu_use_user": {
       "type": "uint64"
     },
@@ -35,6 +38,21 @@
     "mem_used": {
       "type": "uint64"
     },
+    "avaliable_bytes": {
+      "type": "uint64"
+    },
+    "usage_bytes": {
+      "type": "uint64"
+    },
+    "rss_bytes":{
+      "type": "uint64"
+    },
+    "page_faults":{
+      "type": "uint64"
+    },
+    "major_page_faults": {
+      "type": "uint64"
+    },
     "mem_limit": {
       "type": "uint64"
     },
@@ -54,6 +72,24 @@
       "type": "uint64"
     },
     "cache_total": {
+      "type": "uint64"
+    },
+    "avaliable_bytes":{
+      "type": "uint64" 
+    },
+    "usage_bytes":{
+      "type": "uint64" 
+    },
+    "rss_bytes":{
+      "type": "uint64" 
+    },
+    "page_faults":{
+      "type": "uint64" 
+    },
+    "major_page_faults":{
+      "type": "uint64" 
+    },
+    "usage_nano_cores": {
       "type": "uint64"
     },
     "inactive_file_total": {
