@@ -50,6 +50,9 @@
                 "type": "string"
             }
         },
+        "Unified": {
+            "$ref": "defs.json#/definitions/mapStringString"
+        },
         "UserRemap": {
             "type": "string"
         },
@@ -104,6 +107,12 @@
             "type": "array",
             "items": {
                 "type": "string"
+            }
+        },
+        "AmbientCapAdd":{
+            "type":"array",
+            "items": {
+                "type":"string"
             }
         },
         "Dns": {
