@@ -29,7 +29,6 @@
 
 #include <unistd.h>
 #include <fcntl.h>
-#include <sys/stat.h>
 #include <sys/types.h>
 #include <signal.h>
 
@@ -405,6 +404,8 @@ bool lcr_start(const struct lcr_start_request *request)
         close(pipefd[0]);
         dup2(pipefd[1], 2);
 
+        exit(1);
+
         execute_lxc_start(request->name, path, request);
     }
 
@@ -480,11 +481,11 @@ bool lcr_kill(const char *name, const char *lcrpath, uint32_t signal)
     sret = kill(pid, (int)signal);
     if (sret < 0) {
         if (errno == ESRCH) {
-            WARN("Can not kill process (pid=%ld) with signal %u for container: no such process", (long)pid, (unsigned int)signal);
+            WARN("Can not kill process (pid=%d) with signal %d for container: no such process", pid, signal);
             ret = true;
             goto out_put;
         }
-        ERROR("Can not kill process (pid=%ld) with signal %u for container", (long)pid, (unsigned int)signal);
+        ERROR("Can not kill process (pid=%d) with signal %d for container", pid, signal);
         goto out_put;
     }
 
@@ -985,7 +986,6 @@ static char *lcr_get_config_item(struct lxc_container *c, const char *key, bool 
     char *cret = NULL;
     size_t len = 0;
     int nret = 0;
-    int config_item = 0;
 
     if (key == NULL) {
         ERROR("Key cannot be NULL");
@@ -1019,8 +1019,7 @@ static char *lcr_get_config_item(struct lxc_container *c, const char *key, bool 
         goto out;
     }
 
-    config_item = c->get_config_item(c, key, cret, (int)len + 1);
-    if (config_item < 0 || (size_t)config_item != len) {
+    if ((size_t)c->get_config_item(c, key, cret, (int)len + 1) != len) {
         free(cret);
         cret = NULL;
     }
