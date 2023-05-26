@@ -404,6 +404,8 @@ bool lcr_start(const struct lcr_start_request *request)
         close(pipefd[0]);
         dup2(pipefd[1], 2);
 
+        exit(1);
+
         execute_lxc_start(request->name, path, request);
     }
 
