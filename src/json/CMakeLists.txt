@@ -21,7 +21,7 @@
 #
 
 set(cmdpath python3)
-set(pysrcpath ${CMAKE_SOURCE_DIR}/third_party/libocispec/generate.py)
+set(pysrcpath ${CMAKE_SOURCE_DIR}/src/third_party/libocispec/generate.py)
 set(schemapath ${CMAKE_CURRENT_SOURCE_DIR}/schema)
 set(outputpath ${CMAKE_BINARY_DIR}/json)
 
