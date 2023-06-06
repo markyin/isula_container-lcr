@@ -21,8 +21,8 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
  ********************************************************************************/
 
-#ifndef _LCR_CONSTANTS_H
-#define _LCR_CONSTANTS_H
+#ifndef _ISULA_UTILS_CONSTANTS_H
+#define _ISULA_UTILS_CONSTANTS_H
 
 /* mode of file and directory */
 
@@ -50,11 +50,7 @@
 
 #define DEBUG_DIRECTORY_MODE 0750
 
-// Config file path
-#define OCIHOOKSFILE "ocihooks.json"
-#define OCICONFIGFILE "ociconfig.json"
-#define LXCCONFIGFILE "config"
-
-#define PARAM_NUM 50
+/* buffer constants defined here */
+#define ISULA_PAGE_BUFSIZE 4096
 
 #endif
