@@ -1,0 +1,33 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"type": "object",
+	"properties": {
+		"sandboxer": {
+			"type": "string"
+		},
+		"id": {
+			"type": "string"
+		},
+		"pid": {
+			"type": "int32"
+		},
+		"taskAddress": {
+			"type": "string"
+		},
+		"Hostname": {
+			"type": "string"
+		},
+		"HostnamePath": {
+			"type": "string"
+        	},
+		"HostsPath": {
+			"type": "string"
+        	},
+		"ResolvConfPath": {
+			"type": "string"
+        	},
+		"ShmPath": {
+			"type": "string"
+		}
+	}
+}

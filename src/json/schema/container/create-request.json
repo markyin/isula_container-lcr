@@ -17,6 +17,9 @@
 		"restart": {
 			"type": "string"
 		},
+		"sandbox": {
+			"$ref": "sandbox-info.json"
+		},
 		"hostconfig": {
 			"type": "string"
 		},
