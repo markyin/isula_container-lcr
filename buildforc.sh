@@ -20,7 +20,7 @@ cd $BUILD_DIR
 git clone https://gitee.com/src-openeuler/lxc.git
 cd lxc
 ./apply-patches
-cd lxc-4.0.3
+cd lxc-5.0.2
 ./autogen.sh
 ./configure
 make -j $(nproc)
