@@ -21,10 +21,8 @@ git clone https://gitee.com/src-openeuler/lxc.git
 cd lxc
 ./apply-patches
 cd lxc-5.0.2
-./autogen.sh
-./configure
-make -j $(nproc)
-make install
+meson setup -Dprefix=/usr build
+meson compile -C build
 
 # build lcr
 cd $BUILD_DIR
