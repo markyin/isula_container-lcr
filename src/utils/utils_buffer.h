@@ -26,14 +26,33 @@
 
 #include <stdlib.h>
 
-typedef struct Buffer {
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct __isula_buffer;
+
+typedef void (*clear_op)(struct __isula_buffer *buf);
+typedef int (*nappend_op)(struct __isula_buffer *buf, size_t length, const char *format, ...);
+typedef char *(*to_str_op)(const struct __isula_buffer *buf);
+typedef size_t (*length_op)(const struct __isula_buffer *buf);
+
+struct __isula_buffer {
     char *contents;
     size_t bytes_used;
     size_t total_size;
-} Buffer;
+    clear_op clear;
+    nappend_op nappend;
+    to_str_op to_str;
+    length_op length;
+};
+typedef struct __isula_buffer isula_buffer;
 
-Buffer *buffer_alloc(size_t initial_size);
-void buffer_free(Buffer *buf);
-int buffer_nappendf(Buffer *buf, size_t length, const char *format, ...);
-char *buffer_to_s(const Buffer *buf);
+isula_buffer *isula_buffer_alloc(size_t initial_size);
+void isula_buffer_free(isula_buffer *buf);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif
