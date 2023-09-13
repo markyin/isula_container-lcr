@@ -28,27 +28,28 @@ configure_file("data/process.json" ${CMAKE_BINARY_DIR}/tests/process.json COPYON
 
 macro(_DEFINE_NEW_TEST)
     add_executable(${ARGV0}
-        ${TESTS_UTILS_SRCS}
         main.cpp
         ${ARGV0}.cpp
         )
 
     target_link_libraries(${ARGV0}
-        isula_libutils
-        ${GTEST_LIBRARY}
+        ${CMAKE_BINARY_DIR}/src/libisula_libutils.a
         ${LIBYAJL_LIBRARY}
+        ${GTEST_LIBRARY}
         pthread
         )
 
     target_include_directories(${ARGV0} PUBLIC
         ${GTEST_INCLUDE_DIR}
-        PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
         PUBLIC ${CMAKE_SOURCE_DIR}/src
+        PUBLIC ${CMAKE_SOURCE_DIR}/src/utils
         PUBLIC ${CMAKE_SOURCE_DIR}/src/third_party
+        PUBLIC ${CMAKE_SOURCE_DIR}/src/third_party/libocispec
         PUBLIC ${CMAKE_SOURCE_DIR}/src/json
         PUBLIC ${CMAKE_SOURCE_DIR}/src/json/schema/src
         PUBLIC ${CMAKE_BINARY_DIR}/json
         PUBLIC ${CMAKE_BINARY_DIR}/conf
+        PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
         )
 
     add_test(
@@ -72,7 +73,7 @@ _DEFINE_NEW_TEST(libocispec_ut libocispec_testcase)
 _DEFINE_NEW_TEST(defs_process_ut defs_process_testcase)
 _DEFINE_NEW_TEST(go_crc64_ut go_crc64_testcase)
 _DEFINE_NEW_TEST(auto_cleanup_ut autocleanup_testcase)
-
+_DEFINE_NEW_TEST(utils_buffer_ut isula_buffer_testcase)
 
 # mock test for run lcov to generate html
 add_executable(mock_ut main.cpp)
