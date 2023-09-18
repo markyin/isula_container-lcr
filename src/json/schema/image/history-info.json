@@ -1,0 +1,28 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "properties": {
+      "comment": {
+        "type": "string"
+      },
+      "create_by": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "created_at": {
+        "$ref": "../timestamp.json"
+      },
+      "size": {
+        "type": "int64"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+            "type": "string"
+        }
+      }
+    }
+  }
+  
