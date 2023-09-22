@@ -572,8 +572,7 @@ int lcr_util_atomic_write_file(const char *filepath, const char *content)
         }
         ret = append_new_content_to_file(fp, content);
         fclose(fp);
-    }
-    else{
+    }else{
         close(fd);
     }
 
