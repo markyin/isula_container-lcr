@@ -567,10 +567,14 @@ int lcr_util_atomic_write_file(const char *filepath, const char *content)
         fp = fdopen(fd, "a+");
         if (fp == NULL) {
             ERROR("Failed to open fd: %d", fd);
+            close(fd);
             return -1;
         }
         ret = append_new_content_to_file(fp, content);
         fclose(fp);
+    }
+    else{
+        close(fd);
     }
 
     return ret;
