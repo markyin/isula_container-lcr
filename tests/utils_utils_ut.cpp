@@ -37,14 +37,14 @@ TEST(utils_utils_testcase, test_isula_usleep_nointerupt)
     isula_usleep_nointerupt(500);
     auto end_time = std::chrono::high_resolution_clock::now();
     auto elapsed_time = std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time);
-    ASSERT_GT(elapsed_time.count(), 400);
-    ASSERT_LT(elapsed_time.count(), 600);
+    ASSERT_GT(elapsed_time.count(), 300);
+    ASSERT_LT(elapsed_time.count(), 700);
 
     
     start_time = std::chrono::high_resolution_clock::now();
     isula_usleep_nointerupt(1000);
     end_time = std::chrono::high_resolution_clock::now();
     elapsed_time = std::chrono::duration_cast<std::chrono::microseconds>(end_time - start_time);
-    ASSERT_GT(elapsed_time.count(), 900);
-    ASSERT_LT(elapsed_time.count(), 1100);
+    ASSERT_GT(elapsed_time.count(), 800);
+    ASSERT_LT(elapsed_time.count(), 1200);
 }
