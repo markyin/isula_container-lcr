@@ -94,6 +94,11 @@ int isula_epoll_add_handler(isula_epoll_descr_t *descr, int fd, isula_epoll_loop
         return -1;
     }
 
+    // If fd == -1, no handler is added for it.
+    if (fd < 0) {
+        return 0;
+    }
+
     epoll_handler = isula_common_calloc_s(sizeof(*epoll_handler));
     if (epoll_handler == NULL) {
         goto fail_out;
