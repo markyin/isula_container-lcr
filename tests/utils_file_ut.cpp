@@ -164,9 +164,12 @@ TEST(utils_file_testcase, test_isula_close_inherited_fds)
     __isula_auto_close int fd;
 
     fd = isula_file_open(path.c_str(), O_RDONLY | O_CREAT, 0640);
-    ASSERT_NE(fd, -1);
+    ASSERT_NE(fd, -1) << "Failed to open or create the file";
+
 
     pid_t pid = fork();
+    ASSERT_NE(pid, -1) << "Fork failed";
+
     if (pid < 0) {
         ASSERT_GE(pid, 0);
     }
