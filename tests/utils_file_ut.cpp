@@ -28,9 +28,77 @@
 #include <gtest/gtest.h>
 #include "mock.h"
 #include "utils_file.h"
+#include "utils_memory.h"
 #include "auto_cleanup.h"
 
 #define FILE_PERMISSION_TEST 0755
+
+char *test_read_text_file(const char *path)
+{
+    char *buf = NULL;
+    long len = 0;
+    int f_fd = -1;
+    size_t readlen = 0;
+    FILE *filp = NULL;
+    char *rpath = NULL;
+    const long max_size = 10 * 1024 * 1024; /* 10M */
+
+    if (path == NULL) {
+        return NULL;
+    }
+
+    if (isula_file_ensure_path(&rpath, path) != 0) {
+        return NULL;
+    }
+
+    f_fd = open(rpath, O_RDONLY | O_CLOEXEC, 0666);
+    if (f_fd < 0) {
+        goto err_out;
+    }
+
+    filp = fdopen(f_fd, "r");
+    if (filp == NULL) {
+        close(f_fd);
+        goto err_out;
+    }
+
+    if (fseek(filp, 0, SEEK_END)) {
+        goto err_out;
+    }
+
+    len = ftell(filp);
+    if (len > max_size) {
+        goto err_out;
+    }
+
+    if (fseek(filp, 0, SEEK_SET)) {
+        goto err_out;
+    }
+
+    buf = (char *)isula_common_calloc_s((size_t)(len + 1));
+    if (buf == NULL) {
+        goto err_out;
+    }
+
+    readlen = fread(buf, 1, (size_t)len, filp);
+    if (((readlen < (size_t)len) && (!feof(filp))) || (readlen > (size_t)len)) {
+        free(buf);
+        buf = NULL;
+        goto err_out;
+    }
+
+    buf[(size_t)len] = 0;
+
+err_out:
+
+    if (filp != NULL) {
+        fclose(filp);
+    }
+
+    free(rpath);
+
+    return buf;
+}
 
 TEST(utils_file_testcase, test_isula_dir_exists)
 {
@@ -240,4 +308,45 @@ TEST(utils_file_testcase, test_util_validate_absolute_path)
     ASSERT_EQ(isula_validate_absolute_path(nullptr), -1);
     ASSERT_EQ(isula_validate_absolute_path("./isulad"), -1);
     ASSERT_EQ(isula_validate_absolute_path("isulad"), -1);
+}
+
+TEST(utils_file_testcase, test_get_tmp_file)
+{
+    const char *fname = "/tmp/lcr-test/test";
+    char *tmp_file = isula_get_tmp_file(nullptr, ".tmp_test_file");
+    ASSERT_EQ(tmp_file, nullptr);
+
+    tmp_file = isula_get_tmp_file(fname, ".tmp_test_file");
+    ASSERT_NE(tmp_file, nullptr);
+
+    ASSERT_STREQ(tmp_file, "/tmp/lcr-test/.tmp_test_file");
+    free(tmp_file);
+}
+
+TEST(utils_file_testcase, test_atomic_write_file)
+{
+    const char *fname = "/tmp/lcr-test/test";
+    const char *content = "line1\nline2\n";
+    const char *new_content = "line1\nline2\nline3\n";
+    char *readcontent = nullptr;
+
+    ASSERT_EQ(isula_atomic_write_file(NULL, content, strlen(content), 0644, ".tmp_test"), -1);
+    ASSERT_EQ(isula_atomic_write_file(fname, NULL, 0, 0644, ".tmp_test"), 0);
+
+    ASSERT_EQ(isula_dir_build(fname), 0);
+
+    ASSERT_EQ(isula_atomic_write_file(fname, content, strlen(content), 0644, ".tmp_test"), 0);
+
+    readcontent = test_read_text_file(fname);
+    ASSERT_NE(readcontent, nullptr);
+    ASSERT_STREQ(readcontent, content);
+    free(readcontent);
+
+    ASSERT_EQ(isula_atomic_write_file(fname, new_content, strlen(new_content), 0644, ".tmp_test"), 0);
+    readcontent = test_read_text_file(fname);
+    ASSERT_NE(readcontent, nullptr);
+    ASSERT_STREQ(readcontent, new_content);
+    free(readcontent);
+
+    ASSERT_EQ(isula_dir_recursive_remove("/tmp/lcr-test/", 1), 0);
 }

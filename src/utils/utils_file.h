@@ -63,7 +63,11 @@ ssize_t isula_file_write_nointr(int fd, const void *buf, size_t count);
 
 ssize_t isula_file_total_write_nointr(int fd, const char *buf, size_t count);
 
-int isula_file_atomic_write(const char *filepath, const char *content);
+int isula_file_flock_append(const char *filepath, const char *content);
+
+char *isula_get_tmp_file(const char *fname, const char *tmp_name);
+
+int isula_atomic_write_file(const char *fname, const char *content, size_t content_len, mode_t mode, const char *tmp_name);
 
 int isula_close_inherited_fds(bool closeall, int fd_to_ignore);
 
