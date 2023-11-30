@@ -99,7 +99,7 @@ static int do_clean_path(const char *respath, const char *limit_respath, const c
 
 // if path doesn't exist, realpath() will return error;
 // so we need cleanpath() to do clean path in this scene;
-static char *cleanpath(const char *path, char *realpath, size_t realpath_len)
+char *cleanpath(const char *path, char *realpath, size_t realpath_len)
 {
     char *respath = NULL;
     char *dest = NULL;
@@ -567,7 +567,7 @@ static int append_new_content_to_file(FILE *fp, const char *content)
     return 0;
 }
 
-int isula_file_atomic_write(const char *filepath, const char *content)
+int isula_file_flock_append(const char *filepath, const char *content)
 {
     __isula_auto_close int fd = -1;
     int ret = 0;
@@ -596,6 +596,159 @@ int isula_file_atomic_write(const char *filepath, const char *content)
         fclose(fp);
     }
 
+    return ret;
+}
+
+static char *isula_path_dir(const char *path)
+{
+    char *dir = NULL;
+    int len = 0;
+    int i = 0;
+
+    if (path == NULL) {
+        ERROR("invalid NULL param");
+        return NULL;
+    }
+
+    len = (int)strlen(path);
+    if (len == 0) {
+        return isula_strdup_s(".");
+    }
+
+    dir = isula_strdup_s(path);
+
+    for (i = len - 1; i > 0; i--) {
+        if (dir[i] == '/') {
+            dir[i] = 0;
+            break;
+        }
+    }
+
+    if (i == 0 && dir[0] == '/') {
+        free(dir);
+        return isula_strdup_s("/");
+    }
+
+    return dir;
+}
+
+static char *isula_path_join(const char *dir, const char *file)
+{
+    int nret = 0;
+    char path[PATH_MAX] = { 0 };
+    char cleaned[PATH_MAX] = { 0 };
+
+    if (dir == NULL || file == NULL) {
+        ERROR("NULL dir or file failed");
+        return NULL;
+    }
+
+    nret = snprintf(path, PATH_MAX, "%s/%s", dir, file);
+    if (nret < 0 || (size_t)nret >= PATH_MAX) {
+        ERROR("dir or file too long failed");
+        return NULL;
+    }
+
+    if (cleanpath(path, cleaned, sizeof(cleaned)) == NULL) {
+        ERROR("Failed to clean path: %s", path);
+        return NULL;
+    }
+
+    return isula_strdup_s(cleaned);
+}
+
+char *isula_get_tmp_file(const char *fname, const char *tmp_name)
+{
+    char *result = NULL;
+    char *dir = NULL;
+
+    if (fname == NULL || tmp_name == NULL) {
+        ERROR("Invalid NULL param");
+        return NULL;
+    }
+
+    dir = isula_path_dir(fname);
+    if (dir == NULL) {
+        ERROR("Failed to get dir of %s", fname);
+        goto out;
+    }
+
+    result = isula_path_join(dir, tmp_name);
+
+out:
+    free(dir);
+    return result;
+}
+
+static int do_atomic_write_file(const char *fname, const char *content, size_t content_len, mode_t mode)
+{
+    int ret = 0;
+    int dst_fd = -1;
+    ssize_t len = 0;
+
+    dst_fd = isula_file_open(fname, O_WRONLY | O_CREAT | O_TRUNC, mode);
+    if (dst_fd < 0) {
+        SYSERROR("Creat file: %s, failed", fname);
+        ret = -1;
+        goto free_out;
+    }
+
+    len = isula_file_write_nointr(dst_fd, content, content_len);
+    if (len < 0 || ((size_t)len) != content_len) {
+        ret = -1;
+        SYSERROR("Write file failed");
+        goto free_out;
+    }
+
+free_out:
+    if (dst_fd >= 0) {
+        close(dst_fd);
+    }
+    return ret;
+}
+
+int isula_atomic_write_file(const char *fname, const char *content, size_t content_len, mode_t mode, const char *tmp_name)
+{
+    int ret = 0;
+    char *tmp_file = NULL;
+    char rpath[PATH_MAX] = { 0x00 };
+
+    if (fname == NULL) {
+        return -1;
+    }
+    if (content == NULL || content_len == 0) {
+        return 0;
+    }
+
+    if (cleanpath(fname, rpath, sizeof(rpath)) == NULL) {
+        return -1;
+    }
+
+    tmp_file = isula_get_tmp_file(fname, tmp_name);
+    if (tmp_file == NULL) {
+        ERROR("Failed to get tmp file for %s", fname);
+        return -1;
+    }
+
+    ret = do_atomic_write_file(tmp_file, content, content_len, mode);
+    if (ret != 0) {
+        ERROR("Failed to write content to tmp file for %s", tmp_file);
+        ret = -1;
+        goto free_out;
+    }
+
+    ret = rename(tmp_file, rpath);
+    if (ret != 0) {
+        ERROR("Failed to rename old file %s to target %s", tmp_file, rpath);
+        ret = -1;
+        goto free_out;
+    }
+
+free_out:
+    if (ret != 0 && unlink(tmp_file) != 0 && errno != ENOENT) {
+        SYSERROR("Failed to remove temp file:%s", tmp_file);
+    }
+    free(tmp_file);
     return ret;
 }
 

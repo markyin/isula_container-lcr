@@ -1249,7 +1249,7 @@ static int trans_one_oci_id_mapping(struct isula_linked_list *conf, const char *
     if (nret < 0 || (size_t)nret >= sizeof(subid)) {
         return -1;
     }
-    nret = isula_file_atomic_write(path, subid);
+    nret = isula_file_flock_append(path, subid);
     if (nret < 0) {
         return -1;
     }
