@@ -21,6 +21,7 @@
 #
 
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/libocispec)
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/http_parser)
 
 # get current directory sources files
 aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR} local_utils_srcs)
@@ -28,12 +29,14 @@ aux_source_directory(${CMAKE_CURRENT_SOURCE_DIR} local_utils_srcs)
 set(THIRD_PARTY_SRCS
     ${local_utils_srcs}
     ${LIBOCISPEC_SRCS}
+    ${HTTP_PARSER_SRCS}
     PARENT_SCOPE
     )
 
 set(THIRD_PARTY_INCS
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/libocispec/
+    ${HTTP_PARSER_INCS}
     PARENT_SCOPE
     )
 
