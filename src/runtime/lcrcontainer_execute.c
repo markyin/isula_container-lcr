@@ -105,7 +105,7 @@ static uint64_t stat_get_ull(struct lxc_container *c, const char *item)
 
     len = c->get_cgroup_item(c, item, buf, sizeof(buf));
     if (len <= 0) {
-        DEBUG("unable to read cgroup item %s", item);
+        DEBUG("Unable to read cgroup item %s", item);
         return 0;
     }
 
@@ -200,7 +200,7 @@ static int update_resources_cpu_weight_v2(struct lxc_container *c, const struct 
 
     // 252144 comes from linux kernel code "#define MAX_SHARES (1UL << 18)"
     if (cr->cpu_shares < 2 || cr->cpu_shares > 262144) {
-        ERROR("invalid cpu shares %lld out of range [2-262144]", (long long)cr->cpu_shares);
+        ERROR("Invalid cpu shares %lld out of range [2-262144]", (long long)cr->cpu_shares);
         return -1;
     }
 
@@ -646,7 +646,7 @@ static int update_resources_io_weight_v2(struct lxc_container *c, const struct l
 
     weight = lcr_util_trans_blkio_weight_to_io_weight(cr->blkio_weight);
     if (weight < CGROUP2_WEIGHT_MIN || weight > CGROUP2_WEIGHT_MAX) {
-        ERROR("invalid io weight cased by invalid blockio weight %llu", (unsigned long long) cr->blkio_weight);
+        ERROR("Invalid io weight cased by invalid blockio weight %llu", (unsigned long long) cr->blkio_weight);
         return -1;
     }
 
@@ -674,7 +674,7 @@ static int update_resources_io_bfq_weight_v2(struct lxc_container *c, const stru
 
     weight = lcr_util_trans_blkio_weight_to_io_bfq_weight(cr->blkio_weight);
     if (weight < CGROUP2_BFQ_WEIGHT_MIN || weight > CGROUP2_BFQ_WEIGHT_MAX) {
-        ERROR("invalid io weight cased by invalid blockio weight %llu", (unsigned long long) cr->blkio_weight);
+        ERROR("Invalid io weight cased by invalid blockio weight %llu", (unsigned long long) cr->blkio_weight);
         return -1;
     }
 
