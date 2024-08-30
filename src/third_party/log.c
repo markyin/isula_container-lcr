@@ -344,7 +344,7 @@ static bool init_log_file(const char *fname)
         return true;
     }
     if (isula_dir_build(fname) != 0) {
-        CMD_SYSERROR("build log path \"%s\" failed", fname);
+        CMD_SYSERROR("Build log path \"%s\" failed", fname);
         goto clean_out;
     }
     g_lxc_log_fd = open_fifo(fname);
