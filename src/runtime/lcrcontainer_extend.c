@@ -140,7 +140,7 @@ static int make_annotations(oci_runtime_spec *container, const struct lxc_contai
     if (!anno->values[fpos]) {
         nret = snprintf(default_path, PATH_MAX, "%s/%s/%s", c->config_path, c->name, "console.log");
         if (nret < 0 || nret >= PATH_MAX) {
-            ERROR("create default path: %s failed", default_path);
+            ERROR("Create default path: %s failed", default_path);
             goto out;
         }
         if (anno->values[fpos]) {
@@ -419,7 +419,7 @@ static char *lcr_save_seccomp_file(const char *bundle, const char *seccomp_conf)
     nwritten = isula_file_total_write_nointr(fd, seccomp_conf, strlen(seccomp_conf));
     close(fd);
     if (nwritten < 0 || (size_t)nwritten != strlen(seccomp_conf)) {
-        SYSERROR("write seccomp_conf failed");
+        SYSERROR("Write seccomp_conf failed");
         goto cleanup;
     }
     return real_seccomp;
@@ -892,7 +892,7 @@ static int lcr_write_file(const char *path, const char *data, size_t len)
 
     nwritten = isula_file_total_write_nointr(fd, data, len);
     if (nwritten < 0 || (size_t)nwritten != len) {
-        SYSERROR("write data to %s failed", real_path);
+        SYSERROR("Write data to %s failed", real_path);
         goto out_free;
     }
 
@@ -920,7 +920,7 @@ static bool lcr_write_ocihooks(const char *path, const oci_runtime_spec_hooks *h
     }
 
     if (lcr_write_file(path, json_hooks, strlen(json_hooks)) == -1) {
-        SYSERROR("write json hooks failed");
+        SYSERROR("Write json hooks failed");
         goto out_free;
     }
 
