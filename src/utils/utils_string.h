@@ -88,7 +88,7 @@ typedef struct __isula_string_array isula_string_array;
 
 /*
  * Create and init isula string array;
- * if req_init_cap == 0, will return struct with capablity 2;
+ * if req_init_cap == 0, will return struct with capability 2;
  * if success, return struct;
  * if failed, return NULL;
  */
