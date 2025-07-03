@@ -175,7 +175,7 @@ BASIC_TYPES = (
     "byte", "int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64", "UID", "GID",
     "bytePointer", "doublePointer", "int8Pointer", "int16Pointer", "int32Pointer", "int64Pointer",
     "uint8Pointer", "uint16Pointer", "uint32Pointer", "uint64Pointer", "ArrayOfStrings",
-    "booleanPointer"
+    "booleanPointer", "uint64Optional"
 )
 
 
