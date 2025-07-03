@@ -372,6 +372,27 @@ common_safe_uint64 (const char *numstr, uint64_t * converted)
 }
 
 int
+common_safe_uint64Optional (const char *numstr, uint64_t * converted)
+{
+  char *err = NULL;
+  unsigned long long int ull;
+
+  if (numstr == NULL)
+    return -EINVAL;
+
+  errno = 0;
+  ull = strtoull (numstr, &err, 0);
+  if (errno > 0)
+    return -errno;
+
+  if (err == NULL || err == numstr || *err != '\\0')
+    return -EINVAL;
+
+  *converted = (uint64_t) ull;
+  return 0;
+}
+
+int
 common_safe_uint (const char *numstr, unsigned int *converted)
 {
   char *err = NULL;

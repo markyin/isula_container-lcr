@@ -144,6 +144,8 @@ int common_safe_uint32 (const char *numstr, uint32_t * converted);
 
 int common_safe_uint64 (const char *numstr, uint64_t * converted);
 
+int common_safe_uint64Optional (const char *numstr, uint64_t * converted);
+
 int common_safe_uint (const char *numstr, unsigned int *converted);
 
 int common_safe_int8 (const char *numstr, int8_t * converted);

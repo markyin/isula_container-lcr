@@ -41,6 +41,11 @@
             "minimum": 0,
             "maximum": 18446744073709552000
         },
+        "uint64Optional": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18446744073709552000
+        },
         "int32Pointer": {
             "oneOf": [{
                     "$ref": "#/definitions/int32"
@@ -1183,7 +1188,7 @@
                         },
                         "swappiness": {
                             "id": "https://opencontainers.org/schema/bundle/linux/resources/memory/swappiness",
-                            "$ref": "#/definitions/uint64"
+                            "$ref": "#/definitions/uint64Optional"
                         },
                         "disableOOMKiller": {
                             "id": "https://opencontainers.org/schema/bundle/linux/resources/memory/disableOOMKiller",
