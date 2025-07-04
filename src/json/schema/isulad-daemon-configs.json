@@ -118,7 +118,7 @@
         "plugin-registration-timeout": {
             "type": "uint64"
         },
-        "plugin-requst-timeout": {
+        "plugin-request-timeout": {
             "type": "uint64"
         },
         "image-layer-check": {
