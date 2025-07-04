@@ -106,6 +106,7 @@ def get_map_c_types(typ):
         "uint16Pointer": 'uint16_t *',
         "uint32Pointer": "uint32_t *",
         "uint64Pointer": "uint64_t *",
+        "uint64Optional": "uint64_t",
     }
     if typ in map_c_types:
         return map_c_types[typ]

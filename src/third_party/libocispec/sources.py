@@ -624,9 +624,17 @@ def get_obj_arr_obj(obj, c_file, prefix):
         json_value_generator(c_file, 2, "str", 'g', 'ctx', obj.typ)
         c_file.write("      }\n")
     elif helpers.judge_data_type(obj.typ):
-        c_file.write('    if ((ctx->options & OPT_GEN_KEY_VALUE) ||' \
-                     ' (ptr != NULL && ptr->%s))\n' % obj.fixname)
-        c_file.write('      {\n')
+        # If the type is suffixed with Optional, it means that 0 is a legal value and not the default value.
+        # It needs to be written into a json file
+        if obj.typ.endswith("Optional"):
+            c_file.write('    if ((ctx->options & OPT_GEN_KEY_VALUE) ||' \
+                         ' (ptr != NULL))\n')
+            c_file.write('      {\n')
+        else:
+            c_file.write('    if ((ctx->options & OPT_GEN_KEY_VALUE) ||' \
+                         ' (ptr != NULL && ptr->%s))\n' % obj.fixname)
+            c_file.write('      {\n')
+
         if obj.typ == 'double':
             numtyp = 'double'
         elif obj.typ.startswith("uint") or obj.typ == 'GID' or obj.typ == 'UID':
