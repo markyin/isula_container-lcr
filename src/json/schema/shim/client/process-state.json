@@ -210,6 +210,15 @@
         },
         "systemdCgroup": {
             "type": "boolean"
+        },
+        "syslog_driver": {
+            "type": "boolean"
+        },
+        "syslog_tag": {
+            "type": "string"
+        },
+        "syslog_facility": {
+            "type": "string"
         }
     }
 }

@@ -393,3 +393,31 @@ bool isula_has_prefix(const char *str, const char *prefix)
 
     return true;
 }
+
+char *isula_sub_string(const char *source, size_t offset, size_t length)
+{
+    size_t total_len;
+    size_t substr_len;
+    char *substring = NULL;
+
+    if (source == NULL || length == 0) {
+        return NULL;
+    }
+
+    total_len = strlen(source);
+
+    if (offset > total_len) {
+        return NULL;
+    }
+
+    substr_len = ((total_len - offset) >= length ? length : (total_len - offset)) + 1;
+    substring = (char *)isula_common_calloc_s(substr_len * sizeof(char));
+    if (substring == NULL) {
+        ERROR("Out of memory\n");
+        return NULL;
+    }
+    (void)strncpy(substring, source + offset, substr_len - 1);
+    substring[substr_len - 1] = '\0';
+
+    return substring;
+}
