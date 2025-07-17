@@ -104,6 +104,13 @@ isula_string_array *isula_string_split_to_multi(const char *src_str, char delim)
 
 bool isula_has_prefix(const char *str, const char *prefix);
 
+/*
+* get substring from source string with offset and length
+* if offset + length > strlen(source), will return NULL;
+* else return substring
+*/
+char *isula_sub_string(const char *source, size_t offset, size_t length);
+
 #ifdef __cplusplus
 }
 #endif
