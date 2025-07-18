@@ -19,6 +19,9 @@
           },
           "runtimeHandler": {
             "type": "string"
+          },
+          "imageType": {
+            "type": "string"
           }
         }
       },
