@@ -308,3 +308,29 @@ TEST(utils_string_testcase, test_isula_has_prefix)
     const char* prefix4 = "prefix";
     EXPECT_TRUE(isula_has_prefix(str4, prefix4));
 }
+
+TEST(utils_string_testcase, test_isula_sub_string)
+{
+    const char *source = "HelloWorld";
+    size_t offset = 5;
+    size_t length = 5;
+
+    char *result = isula_sub_string(source, offset, length);
+    ASSERT_STREQ(result, "World");
+    free(result);
+
+    offset = 5;
+    length = 10;
+    result = isula_sub_string(source, offset, length);
+    ASSERT_STREQ(result, "World");
+
+    offset = 10;
+    length = 1;
+    result = isula_sub_string(source, offset, length);
+    ASSERT_STREQ(result, "");
+
+    offset = 11;
+    length = 1;
+    result = isula_sub_string(source, offset, length);
+    ASSERT_EQ(result, nullptr);
+}
